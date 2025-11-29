@@ -1466,3 +1466,222 @@ window.testPlotly = function(containerId) {
     Plotly.newPlot(containerId, [trace], layout);
     console.log('Test chart rendered');
 };
+
+// ========================================
+// Chatbot Functionality
+// ========================================
+
+// Toggle chatbot visibility
+function toggleChatbot() {
+    const container = document.getElementById('chatbot-container');
+    const fab = document.getElementById('chatbot-fab');
+    
+    container.classList.toggle('active');
+    fab.classList.toggle('active');
+    
+    if (container.classList.contains('active')) {
+        document.getElementById('chatbot-input').focus();
+    }
+}
+
+// Handle Enter key in chat input
+function handleChatKeypress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+// Send user message
+function sendMessage() {
+    const input = document.getElementById('chatbot-input');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    addMessage(message, 'user');
+    input.value = '';
+    
+    // Show typing indicator
+    showTypingIndicator();
+    
+    // Simulate bot response
+    setTimeout(() => {
+        hideTypingIndicator();
+        const response = generateBotResponse(message);
+        addMessage(response, 'bot');
+    }, 1000 + Math.random() * 1000);
+}
+
+// Send suggestion message
+function sendSuggestion(text) {
+    document.getElementById('chatbot-input').value = text;
+    sendMessage();
+}
+
+// Add message to chat
+function addMessage(text, sender) {
+    const messagesContainer = document.getElementById('chatbot-messages');
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `chat-message ${sender}`;
+    
+    const avatarSvg = sender === 'bot' 
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    
+    messageDiv.innerHTML = `
+        <div class="message-avatar">${avatarSvg}</div>
+        <div class="message-content"><p>${text}</p></div>
+    `;
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+// Show typing indicator
+function showTypingIndicator() {
+    const messagesContainer = document.getElementById('chatbot-messages');
+    
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'chat-message bot';
+    typingDiv.id = 'typing-indicator';
+    typingDiv.innerHTML = `
+        <div class="message-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+            </svg>
+        </div>
+        <div class="message-content">
+            <div class="typing-indicator">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    `;
+    
+    messagesContainer.appendChild(typingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+// Hide typing indicator
+function hideTypingIndicator() {
+    const typing = document.getElementById('typing-indicator');
+    if (typing) typing.remove();
+}
+
+// Generate bot response based on user input
+function generateBotResponse(userMessage) {
+    const message = userMessage.toLowerCase();
+    
+    // Forecasting & Models
+    if (message.includes('forecast') || message.includes('predict') || message.includes('model')) {
+        return "🔮 Our forecasting system uses three powerful machine learning models:\n\n" +
+               "• **Linear Regression** - A baseline model for trend analysis\n" +
+               "• **Random Forest** - An ensemble method combining multiple decision trees\n" +
+               "• **Gradient Boosted Trees** - Our best performer with R² > 0.90!\n\n" +
+               "These models analyze historical consumption patterns, temperature, time of day, and day of week to predict future energy usage.";
+    }
+    
+    // Peak hours
+    if (message.includes('peak') || message.includes('high consumption') || message.includes('busy')) {
+        const peakHourEl = document.getElementById('peak-hour');
+        const peakHour = peakHourEl ? peakHourEl.textContent : '18:00';
+        return `⚡ Based on our analysis, peak energy consumption typically occurs around **${peakHour}**.\n\n` +
+               "Peak hours are usually between 5 PM - 8 PM when:\n" +
+               "• People return home from work\n" +
+               "• HVAC systems work harder\n" +
+               "• Cooking and entertainment usage increases\n\n" +
+               "💡 Consider shifting high-energy tasks to off-peak hours (10 PM - 6 AM) to save energy!";
+    }
+    
+    // Energy saving tips
+    if (message.includes('tip') || message.includes('save') || message.includes('reduce') || message.includes('efficient')) {
+        return "🌱 Here are some sustainability tips to reduce energy consumption:\n\n" +
+               "1. **Smart Thermostat** - Adjust temps when away (save 10-15%)\n" +
+               "2. **LED Lighting** - Use 75% less energy than incandescent\n" +
+               "3. **Off-Peak Usage** - Run dishwashers/laundry at night\n" +
+               "4. **Standby Power** - Unplug devices or use smart power strips\n" +
+               "5. **Insulation** - Seal drafts to reduce HVAC load\n\n" +
+               "🌍 Small changes add up to big environmental impact!";
+    }
+    
+    // Data & Dataset
+    if (message.includes('data') || message.includes('dataset') || message.includes('record')) {
+        const totalRecords = document.getElementById('total-records');
+        const records = totalRecords ? totalRecords.textContent : '50,000+';
+        return `📊 Our energy consumption dataset contains **${records}** records!\n\n` +
+               "The data includes:\n" +
+               "• Hourly consumption readings (kWh)\n" +
+               "• Temperature & humidity data\n" +
+               "• Day of week and holiday indicators\n" +
+               "• Building identifiers\n\n" +
+               "This rich dataset enables accurate pattern detection and forecasting.";
+    }
+    
+    // PySpark & Technology
+    if (message.includes('spark') || message.includes('pyspark') || message.includes('technology') || message.includes('tech')) {
+        return "🚀 This project is powered by cutting-edge Big Data technology:\n\n" +
+               "• **Apache PySpark** - Distributed data processing for scalability\n" +
+               "• **MLlib** - Spark's machine learning library\n" +
+               "• **Plotly.js** - Interactive data visualizations\n" +
+               "• **ETL Pipelines** - Robust data transformation workflows\n\n" +
+               "Our architecture can scale to handle millions of records efficiently!";
+    }
+    
+    // Sustainability & Environment
+    if (message.includes('sustainab') || message.includes('environment') || message.includes('green') || message.includes('carbon')) {
+        return "🌍 Energy forecasting plays a crucial role in sustainability!\n\n" +
+               "**Why it matters:**\n" +
+               "• Reduces energy waste through better planning\n" +
+               "• Enables integration of renewable energy sources\n" +
+               "• Helps balance grid supply and demand\n" +
+               "• Lowers carbon footprint through optimization\n\n" +
+               "Accurate predictions help utilities generate only what's needed, reducing emissions! ♻️";
+    }
+    
+    // Temperature correlation
+    if (message.includes('temperature') || message.includes('weather') || message.includes('climate')) {
+        return "🌡️ Temperature significantly impacts energy consumption!\n\n" +
+               "Our analysis shows:\n" +
+               "• **Hot days** → Higher AC usage → More consumption\n" +
+               "• **Cold days** → Heating demand → More consumption\n" +
+               "• **Mild weather** → Lowest energy needs\n\n" +
+               "Temperature is one of our top predictive features in the forecasting models.";
+    }
+    
+    // Greeting
+    if (message.includes('hello') || message.includes('hi') || message.includes('hey') || message.includes('greet')) {
+        return "Hello! 👋 Welcome to the Energy Forecasting Dashboard!\n\n" +
+               "I'm EcoBot, your sustainability assistant. I can help you with:\n" +
+               "• Understanding our forecasting models\n" +
+               "• Energy consumption patterns\n" +
+               "• Sustainability tips\n" +
+               "• Data analysis insights\n\n" +
+               "What would you like to know?";
+    }
+    
+    // Thanks
+    if (message.includes('thank') || message.includes('thanks')) {
+        return "You're welcome! 🌱 Happy to help with your energy sustainability journey!\n\n" +
+               "Feel free to ask if you have more questions about:\n" +
+               "• Energy forecasting\n" +
+               "• Consumption patterns\n" +
+               "• Sustainability practices\n\n" +
+               "Together, we can make a greener future! 🌍";
+    }
+    
+    // Default response
+    return "🤔 That's an interesting question! While I'm specialized in energy forecasting and sustainability, " +
+           "I'd recommend exploring our dashboard pages for detailed insights.\n\n" +
+           "You can ask me about:\n" +
+           "• How our forecasting models work\n" +
+           "• Peak consumption hours\n" +
+           "• Energy saving tips\n" +
+           "• The technology behind this project\n\n" +
+           "What would you like to learn more about?";
+}
+
+// Make chatbot functions globally available
+window.toggleChatbot = toggleChatbot;
+window.sendMessage = sendMessage;
+window.sendSuggestion = sendSuggestion;
+window.handleChatKeypress = handleChatKeypress;

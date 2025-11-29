@@ -330,6 +330,66 @@
         </div>
     </footer>
 
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+                        <path d="M12 14c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>EcoBot</h4>
+                    <span class="chatbot-status">Online • Sustainability Assistant</span>
+                </div>
+            </div>
+            <button class="chatbot-close" onclick="toggleChatbot()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chat-message bot">
+                <div class="message-avatar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                </div>
+                <div class="message-content">
+                    <p>Hello! 🌱 I'm EcoBot, your sustainability assistant. I can help you understand energy consumption patterns, explain our forecasting models, or answer questions about sustainable energy practices. How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-suggestions">
+            <button class="suggestion-chip" onclick="sendSuggestion('How does the forecasting model work?')">How does forecasting work?</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('What are the peak consumption hours?')">Peak hours?</button>
+            <button class="suggestion-chip" onclick="sendSuggestion('Tips to reduce energy consumption')">Energy saving tips</button>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Ask about energy & sustainability..." onkeypress="handleChatKeypress(event)">
+            <button class="chatbot-send" onclick="sendMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot Button -->
+    <button class="chatbot-fab" id="chatbot-fab" onclick="toggleChatbot()">
+        <svg class="fab-icon-chat" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <svg class="fab-icon-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+        <span class="fab-badge">1</span>
+    </button>
+
     <script src="js/app.js"></script>
     <script>
         // Debug: Test Plotly after page load
