@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Forecast | Sustainable Analytics</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="navigateTo('home')">ENERGY FORECAST</a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="analytics">Analytics</a>
+                <a href="#" class="nav-link" data-page="data-explorer">Data Explorer</a>
+                <a href="#" class="nav-link" data-page="model-evaluation">Model Evaluation</a>
+            </nav>
+            <a href="#" class="cta-button" onclick="navigateTo('analytics')">VIEW DATA</a>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section class="page active" id="home-page">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-bg">
+                <img src="../assests/wind-turbines-forest-sustainable-energy.avif" alt="Sustainable Energy">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    WE PREDICT<br>
+                    ENERGY.<br>
+                    <span class="highlight">WAY BETTER.</span>
+                </h1>
+                <p class="hero-description">
+                    Energy Forecast is an analytics platform<br>
+                    that specializes in sustainable energy<br>
+                    consumption forecasting using Big Data.
+                </p>
+                <a href="#" class="hero-button" onclick="navigateTo('analytics')">EXPLORE DATA</a>
+            </div>
+            
+            <!-- Data Status Badge -->
+            <div class="status-badge">
+                <div class="status-indicator">
+                    <span class="status-dot" id="data-status-dot"></span>
+                    <span id="data-status-text">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-records">--</div>
+                        <div class="stat-label">DATA POINTS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-consumption">--</div>
+                        <div class="stat-label">TOTAL KWH</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="avg-consumption">--</div>
+                        <div class="stat-label">AVG KWH/HOUR</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-buildings">--</div>
+                        <div class="stat-label">BUILDINGS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="tech-section">
+            <div class="container">
+                <h2 class="section-title">POWERED BY</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="tech-title">Apache Spark</h3>
+                        <p class="tech-desc">Distributed computing for processing millions of energy consumption records with lightning-fast ETL pipelines.</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v4m0 14v4M4.22 4.22l2.83 2.83m9.9 9.9l2.83 2.83M1 12h4m14 0h4M4.22 19.78l2.83-2.83m9.9-9.9l2.83-2.83"/>
+                            </svg>
+                        </div>
+                        <h3 class="tech-title">MLlib Algorithms</h3>
+                        <p class="tech-desc">Advanced machine learning models including Linear Regression, Random Forest, and Gradient Boosted Trees.</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="tech-title">Sustainability Focus</h3>
+                        <p class="tech-desc">Helping organizations reduce their carbon footprint through data-driven insights and predictive optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="about-title">ABOUT THIS PROJECT</h2>
+                    <p class="about-text">
+                        This academic research project demonstrates the application of Big Data technologies 
+                        for energy consumption forecasting. Using Apache Spark for distributed processing and 
+                        MLlib for machine learning, we analyze historical energy data to predict future consumption 
+                        patterns, enabling better resource planning and sustainability initiatives.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Analytics Page -->
+    <section class="page" id="analytics-page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">ENERGY ANALYTICS</h1>
+                <p class="page-subtitle">Interactive visualizations for comprehensive energy consumption analysis</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <!-- Analytics Summary Cards -->
+            <div class="analytics-stats-grid">
+                <div class="analytics-stat">
+                    <div class="analytics-stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <div class="analytics-stat-content">
+                        <div class="analytics-stat-value" id="peak-consumption">--</div>
+                        <div class="analytics-stat-label">PEAK CONSUMPTION</div>
+                    </div>
+                </div>
+                <div class="analytics-stat">
+                    <div class="analytics-stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div class="analytics-stat-content">
+                        <div class="analytics-stat-value" id="peak-hour">--</div>
+                        <div class="analytics-stat-label">PEAK HOUR</div>
+                    </div>
+                </div>
+                <div class="analytics-stat">
+                    <div class="analytics-stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="analytics-stat-content">
+                        <div class="analytics-stat-value" id="min-consumption">--</div>
+                        <div class="analytics-stat-label">MIN CONSUMPTION</div>
+                    </div>
+                </div>
+                <div class="analytics-stat">
+                    <div class="analytics-stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+                        </svg>
+                    </div>
+                    <div class="analytics-stat-content">
+                        <div class="analytics-stat-value" id="temp-correlation">--</div>
+                        <div class="analytics-stat-label">TEMP CORRELATION</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label>BUILDING</label>
+                    <select id="building-filter">
+                        <option value="all">All Buildings</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>CHART TYPE</label>
+                    <select id="chart-type">
+                        <option value="timeseries">Time Series</option>
+                        <option value="distribution">Distribution</option>
+                        <option value="comparison">Building Comparison</option>
+                        <option value="heatmap">Consumption Heatmap</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>TIME RANGE</label>
+                    <select id="time-range">
+                        <option value="all">All Time</option>
+                        <option value="30">Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="180">Last 6 Months</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div id="main-chart"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Explorer Page -->
+    <section class="page" id="data-explorer-page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">DATA EXPLORER</h1>
+                <p class="page-subtitle">Browse and analyze the raw energy consumption dataset</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="data-stats-grid">
+                <div class="data-stat">
+                    <div class="data-stat-value" id="data-total-records">--</div>
+                    <div class="data-stat-label">TOTAL RECORDS</div>
+                </div>
+                <div class="data-stat">
+                    <div class="data-stat-value" id="data-features">--</div>
+                    <div class="data-stat-label">FEATURES</div>
+                </div>
+                <div class="data-stat">
+                    <div class="data-stat-value" id="data-days">--</div>
+                    <div class="data-stat-label">DAYS OF DATA</div>
+                </div>
+                <div class="data-stat">
+                    <div class="data-stat-value" id="data-memory">--</div>
+                    <div class="data-stat-label">MEMORY</div>
+                </div>
+            </div>
+
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label>ROWS: <span id="rows-value">25</span></label>
+                    <input type="range" id="rows-slider" min="10" max="100" value="25">
+                </div>
+                <div class="control-group">
+                    <label>SORT BY</label>
+                    <select id="sort-column"></select>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h3 class="table-title">DATASET PREVIEW</h3>
+                <div class="table-wrapper">
+                    <table class="data-table" id="data-preview-table">
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h3 class="table-title">STATISTICAL SUMMARY</h3>
+                <div class="table-wrapper">
+                    <table class="data-table" id="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Count</th>
+                                <th>Mean</th>
+                                <th>Std</th>
+                                <th>Min</th>
+                                <th>25%</th>
+                                <th>50%</th>
+                                <th>75%</th>
+                                <th>Max</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Evaluation Page -->
+    <section class="page" id="model-evaluation-page">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">MODEL PERFORMANCE</h1>
+                <p class="page-subtitle">Comprehensive evaluation of machine learning models for energy forecasting</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="models-grid" id="models-metrics">
+                <!-- Model cards will be inserted here -->
+            </div>
+
+            <div class="chart-card">
+                <div id="comparison-chart"></div>
+            </div>
+
+            <h3 class="section-subtitle">ACTUAL VS PREDICTED VALUES</h3>
+            <div class="chart-card">
+                <div id="predictions-chart"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Energy Consumption Forecasting | Academic Research Project | Powered by PySpark and Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Debug: Test Plotly after page load
+        window.addEventListener('load', function() {
+            console.log('Page loaded, Plotly available:', typeof Plotly !== 'undefined');
+            console.log('appData:', window.appData);
+        });
+    </script>
+</body>
+</html>

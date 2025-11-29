@@ -1,0 +1,108 @@
+{
+  "models": {
+    "linear_regression": {
+      "model_name": "linear_regression",
+      "rmse": 12.3456,
+      "mae": 8.7654,
+      "r2": 0.8234
+    },
+    "random_forest": {
+      "model_name": "random_forest",
+      "rmse": 9.8765,
+      "mae": 6.5432,
+      "r2": 0.8976
+    },
+    "gradient_boosted_trees": {
+      "model_name": "gradient_boosted_trees",
+      "rmse": 8.4321,
+      "mae": 5.6789,
+      "r2": 0.9123
+    }
+  },
+  "feature_importance": {
+    "random_forest": [
+      {
+        "feature": "lag_1h",
+        "importance": 0.2534
+      },
+      {
+        "feature": "rolling_mean_24h",
+        "importance": 0.1876
+      },
+      {
+        "feature": "hour",
+        "importance": 0.1543
+      },
+      {
+        "feature": "temperature_c",
+        "importance": 0.1234
+      },
+      {
+        "feature": "lag_24h",
+        "importance": 0.0987
+      },
+      {
+        "feature": "day_of_week",
+        "importance": 0.0765
+      },
+      {
+        "feature": "rolling_mean_7d",
+        "importance": 0.0543
+      },
+      {
+        "feature": "month",
+        "importance": 0.0432
+      },
+      {
+        "feature": "is_weekend",
+        "importance": 0.0321
+      },
+      {
+        "feature": "humidity_percent",
+        "importance": 0.0234
+      }
+    ],
+    "gradient_boosted_trees": [
+      {
+        "feature": "lag_1h",
+        "importance": 0.2876
+      },
+      {
+        "feature": "rolling_mean_24h",
+        "importance": 0.2012
+      },
+      {
+        "feature": "hour",
+        "importance": 0.1654
+      },
+      {
+        "feature": "temperature_c",
+        "importance": 0.1123
+      },
+      {
+        "feature": "lag_24h",
+        "importance": 0.0876
+      },
+      {
+        "feature": "day_of_week",
+        "importance": 0.0654
+      },
+      {
+        "feature": "rolling_mean_7d",
+        "importance": 0.0432
+      },
+      {
+        "feature": "month",
+        "importance": 0.0321
+      },
+      {
+        "feature": "is_weekend",
+        "importance": 0.0234
+      },
+      {
+        "feature": "humidity_percent",
+        "importance": 0.0187
+      }
+    ]
+  }
+}
