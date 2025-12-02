@@ -513,13 +513,20 @@ function renderMainChart() {
         const dailyData = {};
         
         data.forEach(row => {
-            const date = row[dateCol].split(' ')[0];
+            const dateValue = row[dateCol];
+            if (!dateValue) return;
+            const date = String(dateValue).split(' ')[0];
             if (!dailyData[date]) dailyData[date] = 0;
             dailyData[date] += row[energyCol] || 0;
         });
         
         const dates = Object.keys(dailyData).sort();
         const values = dates.map(d => dailyData[d]);
+        
+        if (dates.length === 0) {
+            console.error('No dates found for timeseries');
+            return;
+        }
         
         traces.push({
             x: dates,
@@ -581,22 +588,37 @@ function renderMainChart() {
         data.forEach(row => {
             let hour, dayOfWeek;
             
+            // Get hour
             if (row.hour !== undefined) {
                 hour = row.hour;
             } else {
                 const dateCol = row.datetime !== undefined ? 'datetime' : 'timestamp';
-                const timePart = row[dateCol].split(' ')[1];
-                hour = parseInt(timePart.split(':')[0]);
+                const dateValue = row[dateCol];
+                if (!dateValue) return;
+                const parts = String(dateValue).split(' ');
+                if (parts.length > 1) {
+                    const timePart = parts[1];
+                    hour = parseInt(timePart.split(':')[0]);
+                } else {
+                    return;
+                }
             }
             
+            // Get day of week (convert 1-7 to 0-6)
             if (row.day_of_week !== undefined) {
-                dayOfWeek = row.day_of_week;
+                // Dataset uses 1-7 (Mon=1, Sun=7), convert to 0-6
+                dayOfWeek = row.day_of_week - 1;
+                if (dayOfWeek < 0) dayOfWeek = 6;
             } else {
                 const dateCol = row.datetime !== undefined ? 'datetime' : 'timestamp';
                 const date = new Date(row[dateCol]);
+                if (isNaN(date.getTime())) return;
                 dayOfWeek = date.getDay();
+                // Convert Sunday=0 to 6, Mon=1 to 0, etc.
                 dayOfWeek = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
             }
+            
+            if (hour === undefined || dayOfWeek === undefined) return;
             
             const key = `${dayOfWeek}-${hour}`;
             if (!heatmapData[key]) {
